@@ -101,6 +101,7 @@
             chmod -R u+w "$workdir"
 
             ${pkgs.qemu}/bin/qemu-system-x86_64 \
+              -netdev user,id=net0 -device e1000,netdev=net0 \
               -drive if=pflash,format=raw,readonly=on,file="${pkgs.pkgsCross.x86_64-embedded.OVMF.fd}/FV/OVMF_CODE.fd" \
               -drive if=pflash,format=raw,readonly=on,file="${pkgs.pkgsCross.x86_64-embedded.OVMF.fd}/FV/OVMF_VARS.fd" \
               -drive format=raw,file=fat:rw:$workdir
